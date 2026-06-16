@@ -1,0 +1,36 @@
+ID_EMPENHO,CODIGO_PRODUTO,DESCRICAO,NOME_PRODUTO,VALOR,UN_MEDIDA
+2410,95,Cebola Roxa Higienizada-o,Cebola Roxa,"R$ 8,520",KG
+2410,190,Pimentão Verde Higienizada-o,Pimentão Verde,"R$ 10,060",KG
+2410,224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,"R$ 8,410",KG
+2410,1054,Alface Americana Higienizado(a) picado,Alface Americana,"R$ 16,160",KG
+2410,725,Pepino Salada Higienizado c/casca,Pepino Salada,"R$ 6,660",KG
+2411,95,Cebola Roxa Higienizada-o,Cebola Roxa,"R$ 9,120",KG
+2411,190,Pimentão Verde Higienizada-o,Pimentão Verde,"R$ 10,760",KG
+2411,224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,"R$ 8,990",KG
+2411,725,Pepino Salada Higienizado c/casca,Pepino Salada,"R$ 7,130",KG
+2411,1054,Alface Americana Higienizado(a) picado,Alface Americana,"R$ 17,28",KG
+2522,95,Cebola Roxa Higienizada-o,Cebola Roxa,"R$ 8,26",KG
+2522,190,Pimentão Verde Higienizada-o,Pimentão Verde,"R$ 9,76",KG
+2522,224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,"R$ 8,16",KG
+2522,725,Pepino Salada Higienizado c/casca,Pepino Salada,"R$ 6,46",KG
+2522,1054,Alface Americana Higienizado(a) picado,Alface Americana,"R$ 15,35",KG
+2523,95,Cebola Roxa Higienizada-o,Cebola Roxa,"R$ 8,66",KG
+2523,190,Pimentão Verde Higienizada-o,Pimentão Verde,"R$ 10,22",KG
+2523,224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,"R$ 8,54",KG
+2523,725,Pepino Salada Higienizado c/casca,Pepino Salada,"R$ 6,77",KG
+2523,1054,Alface Americana Higienizado(a) picado,Alface Americana,"R$ 16,42",KG
+2409,319,ABACAXI,ABACAXI,"6,9",KG
+2409,970,Alface Americana Higienizada-o fatiada,Alface Americana,"17,9",KG
+2409,1054,Alface Americana Higienizada-o picado,Alface Americana,"17,9",KG
+2409,311,BANANA CATARINA,BANANA CATARINA,"6,9",KG
+2409,965,BERGAMOTA,BERGAMOTA,"4,5",KG
+2409,359,CAQUI CHOCOLATE PRETO,CAQUI CHOCOLATE PRETO,"7,9",KG
+2409,601,Cebola Higienizada Processada,Cebola,"9,5",KG
+2409,86,Cebola Higienizada-o,Cebola,"9,5",KG
+2409,83,Cebola Higienizada-o Cubos 10x10 mm,Cebola,"9,5",KG
+2409,1092,Maçã Fugi,Maçã Fugi,"7,9",KG
+2409,417,Mamão Formosa,Mamão Formosa,"6,9",KG
+2409,423,Manga,Manga,"9,5",KG
+2409,462,Ovos,Ovos,"11,75",duzia
+2409,470,Pêra Argentina,Pêra Argentina,"9,9",KG
+2409,224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,"10,5",KG

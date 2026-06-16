@@ -1,0 +1,447 @@
+/**
+ * Admin responsivo — mobile / PWA (viewport dinâmico + safe areas).
+ */
+
+/* —— Variáveis mobile —— */
+.admin-duo.admin-page {
+  --admin-bottom-nav-h: calc(64px + var(--safe-bottom, 0px));
+}
+
+@media (max-width: 899px) {
+  .admin-duo.admin-page {
+    padding-bottom: calc(12px + var(--admin-bottom-nav-h));
+  }
+
+  /* Header compacto */
+  .admin-duo .admin-hero--compact {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .admin-duo .admin-hero-lead {
+    display: none;
+  }
+
+  .admin-duo .admin-hero h1 {
+    font-size: 1.25rem;
+    margin: 2px 0 0;
+  }
+
+  .admin-duo .admin-hero-text .eyebrow {
+    font-size: 11px;
+  }
+
+  .admin-duo .admin-hero-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* Esconde nav lateral/horizontal do topo no celular */
+  .admin-duo-nav--desktop {
+    display: none !important;
+  }
+
+  .admin-duo-layout {
+    gap: 10px;
+  }
+
+  .admin-duo-main {
+    padding-bottom: 4px;
+  }
+
+  /* —— Bottom nav (PWA) —— */
+  .admin-duo-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 6px calc(4px + var(--safe-right, 0px)) calc(6px + var(--safe-bottom, 0px))
+      calc(4px + var(--safe-left, 0px));
+    background: #fff;
+    border-top: 2px solid var(--duo-border, #e5e5e5);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .admin-duo-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--duo-text-muted, #777);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .admin-duo-bottom-nav-item svg {
+    flex-shrink: 0;
+  }
+
+  .admin-duo-bottom-nav-item span {
+    font-size: 10px;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-duo-bottom-nav-item span {
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .admin-duo-bottom-nav-item--active {
+    color: var(--duo-green-dark, #46a302);
+    background: #e8f5e9;
+  }
+
+  .admin-duo-bottom-nav-item--active svg {
+    color: var(--duo-green, #58cc02);
+  }
+
+  .admin-duo-bottom-nav-item:active {
+    transform: scale(0.96);
+  }
+
+  /* Cards e seções */
+  .admin-duo .duo-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .admin-duo .empenho-hub-hero {
+    padding: 14px;
+    border-width: 2px;
+    box-shadow: 0 4px 0 var(--duo-green-shadow);
+  }
+
+  .admin-duo .empenho-hub-hero-select {
+    font-size: 16px !important;
+  }
+
+  .admin-duo .empenho-hub-hero-actions .duo-btn {
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px);
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .admin-duo .empenho-hub-section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-duo .empenho-hub-section-head .duo-btn {
+    width: 100%;
+  }
+
+  .admin-duo .empenho-hub-copy {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-duo .empenho-hub-copy-arrow {
+    display: none;
+  }
+
+  .admin-duo .empenho-hub-copy-btn {
+    width: 100%;
+  }
+
+  .admin-duo .buyer-preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .admin-duo .lojas-subnav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-duo .lojas-subnav .duo-btn--pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Guia — recolhível no celular */
+  .admin-duo .admin-tab-guide-steps {
+    display: none;
+  }
+
+  .admin-duo .admin-tab-guide--mobile-open .admin-tab-guide-steps {
+    display: grid;
+  }
+
+  .admin-duo .admin-tab-guide-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--duo-blue, #1cb0f6);
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Planilhas */
+  .admin-duo .sheet-panel {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .admin-duo .sheet-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .admin-duo .sheet-search-wrap {
+    width: 100%;
+    max-width: none;
+  }
+
+  .admin-duo .sheet-search {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    font-size: 16px; /* evita zoom no iOS */
+  }
+
+  .admin-duo .sheet-toolbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .admin-duo .sheet-toolbar-actions .sheet-save-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .admin-duo .sheet-tool-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .admin-duo .sheet-hint-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .admin-duo .sheet-kbd-hint {
+    display: none;
+  }
+
+  .admin-duo .sheet-scroll {
+    max-height: min(50dvh, 420px);
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+  }
+
+  .admin-duo .sheet-scroll::after {
+    content: '← deslize para ver mais colunas →';
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--duo-text-muted);
+    padding: 6px 4px 2px;
+  }
+
+  .admin-duo .sheet-table {
+    font-size: 12px;
+    min-width: 520px;
+  }
+
+  .admin-duo .sheet-cell-input {
+    min-width: 64px;
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  .admin-duo .sheet-check-col {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .admin-duo .sheet-table thead .sheet-check-col {
+    background: #f0f7f0;
+  }
+
+  /* Pedidos */
+  .admin-duo .admin-list-card .admin-item {
+    padding: 12px;
+  }
+
+  .admin-duo .order-head-row {
+    flex-wrap: wrap;
+  }
+
+  .admin-duo .order-csv-quick {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-duo .order-export-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .admin-duo .order-export-actions button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .admin-duo .order-head-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    min-height: 48px;
+  }
+
+  /* Modais tela cheia no celular */
+  .duo-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .duo-modal {
+    max-width: none;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+    margin: 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .duo-modal-foot {
+    flex-direction: column-reverse;
+    padding-bottom: calc(12px + var(--safe-bottom, 0px));
+  }
+
+  .duo-modal-foot .duo-btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .admin-duo .loja-pick-list {
+    max-height: min(40dvh, 280px);
+  }
+
+  .admin-duo .loja-senha-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-duo .loja-senha-bar .duo-btn {
+    width: 100%;
+  }
+
+  .admin-duo .sheet-col-hide-mobile {
+    display: none;
+  }
+
+  /* Ajuda */
+  .admin-help-panel {
+    max-width: none;
+    width: calc(100% - 16px);
+    max-height: 85dvh;
+    margin: 8px;
+  }
+
+  .admin-duo .admin-security-card {
+    max-width: none;
+  }
+
+  .admin-duo .duo-input,
+  .admin-duo select.duo-input {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  .admin-duo-bottom-nav {
+    display: none !important;
+  }
+
+  .admin-duo .admin-tab-guide-toggle {
+    display: none;
+  }
+
+  .admin-duo .admin-tab-guide-steps {
+    display: grid !important;
+  }
+
+  .admin-duo.admin-page {
+    padding-bottom: calc(16px + var(--safe-bottom, 0px));
+  }
+}
+
+/* Login admin no celular */
+@media (max-width: 899px) {
+  .premium-container .glass-card {
+    margin: 0 4px;
+    padding: 18px 16px;
+  }
+
+  .premium-container .login-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .premium-container .cnpj-input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .premium-container .login-choice-btn,
+  .premium-container .cnpj-submit {
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+/* Telas muito estreitas */
+@media (max-width: 380px) {
+  .admin-duo-bottom-nav-item span {
+    font-size: 9px;
+  }
+
+  .admin-duo .buyer-preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-duo .sheet-toolbar-actions {
+    grid-template-columns: 1fr;
+  }
+}

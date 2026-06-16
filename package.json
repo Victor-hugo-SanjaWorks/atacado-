@@ -1,0 +1,34 @@
+{
+  "name": "atacado_app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:battery",
+    "test:staging": "npm run test:staging --prefix backend",
+    "test:battery": "npm run test:battery --prefix backend",
+    "dev": "concurrently -k -n web,api -c green,blue \"vite\" \"npm run dev --prefix backend\"",
+    "dev:web": "vite",
+    "build": "vite build",
+    "optimize:logo": "node scripts/optimize-logo.mjs",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.14.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.15.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "sharp": "^0.34.5",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}

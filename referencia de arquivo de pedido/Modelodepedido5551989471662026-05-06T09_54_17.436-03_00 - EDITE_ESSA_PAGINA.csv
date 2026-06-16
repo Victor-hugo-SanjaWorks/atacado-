@@ -1,0 +1,18 @@
+a,b,c,d,e,f,g,h
+FORNECEDOR :,ATACADO DE FRUTAS E LEGUMES JERONIMO LTDA,,,,,,
+REQUISITANTE:,TD SERVS GASTRONOMICOS LTDA | 1674,,,,,,
+ENDEREÇO:,,,,,,,
+,,-,--,,,,
+,,data,quinta,,,,
+Cod.,Produto,data_em_numero,07/05/2026,Pacotes (em kg),Peso em KG (Total),valor Unintário kg,P. Total
+1054,Alface Americana Higienizado(a) picado,6,PACOTE,"0,8","4,8","R$ 17,28","R$ 82,94"
+224,Tomate Longa Vida Salada Higienizada-o,2,PACOTE,3,6,"R$ 8,99","R$ 53,94"
+95,Cebola Roxa Higienizada-o,1,PACOTE,2,2,"R$ 9,12","R$ 18,24"
+190,Pimentão Verde Higienizada-o,2,PACOTE,1,2,"R$ 10,76","R$ 21,52"
+,,,,,,Total,"176,64"
+-,-,-,-,-,-,-,-
+codigo,descricao,produto,corte,espessura,observação,quantidade,
+1054,Alface Americana Higienizado(a) picado,Alface Americana,picado,,"4,8",
+224,Tomate Longa Vida Salada Higienizada-o,Tomate Longa Vida Salada,Higienizada-o,,6,
+95,Cebola Roxa Higienizada-o,Cebola Roxa,Higienizada-o,,2,
+190,Pimentão Verde Higienizada-o,Pimentão Verde,Higienizada-o,,2,

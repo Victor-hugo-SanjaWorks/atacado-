@@ -1,0 +1,37 @@
+---
+description: Regras de engenharia do monorepo Atacado (front + API + Postgres)
+globs: "**/*"
+alwaysApply: true
+---
+
+# Atacado App — regras fixas (não apagar)
+
+## Armazenamento
+
+- **Proibido `localStorage` / `sessionStorage`** para dados de negócio ou sessão.
+- Sessão: **cookie httpOnly** emitido pelo backend (`atacado_session`).
+- Estado de domínio: **PostgreSQL** via API REST sob `/api/v1`.
+
+## Arquivos e estilo
+
+- **Máximo ~300 linhas por arquivo** (incluindo comentários). Se passar, extraia componentes/hooks/serviços.
+- **Comentários em PT-BR** no topo de cada arquivo explicando o “porquê” e limites.
+- **Markdown em `/docs` e `backend/docs`** ao adicionar fluxos novos — prioridade **AI-first** (outro agente deve continuar sem contexto humano).
+
+## Segurança e performance
+
+- Validar entrada no **backend**; nunca confiar em totais/preços vindos do front.
+- Manter **pool pg** singleton; queries parametrizadas (`$1`).
+- **Rate limit** em `/auth`; **helmet** + **CORS** com `credentials: true`.
+- **JWT_SECRET** forte em produção; **HTTPS** + `secure` cookie em produção.
+
+## Fluxo comprador
+
+- Tipo de fluxo (`comprar` | `trocas`) via **query** `?fluxo=` na rota `/produtos` (não persistir em storage do browser).
+
+## Onde documentar
+
+- Visão geral IA: `docs/AI_RULES.md`
+- Vibecoding: `docs/VIBECODING.md`
+- API: `backend/docs/API.md`
+- Segurança: `backend/docs/SECURITY.md`

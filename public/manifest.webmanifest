@@ -1,0 +1,30 @@
+{
+  "name": "Atacado App",
+  "short_name": "Atacado",
+  "description": "Aplicativo de acesso do Atacado",
+  "id": "https://at-jeronimo.app.sanjaworks.com/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "start_url": "https://at-jeronimo.app.sanjaworks.com/",
+  "scope": "https://at-jeronimo.app.sanjaworks.com/",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

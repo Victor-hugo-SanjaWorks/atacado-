@@ -1,0 +1,90 @@
+# =============================================================================
+# Produção — https://at-jeronimo.app.sanjaworks.com/
+#
+# 1) cp .env.production.example .env.production  (e edite segredos)
+# 2) docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+# 3) docker compose -f docker-compose.prod.yml --env-file .env.production exec api node scripts/seed.mjs
+#
+# Aponte o reverse proxy (Caddy/Nginx externo) para 127.0.0.1:${WEB_BIND_PORT:-18080}
+# com TLS no host; este stack escuta HTTP na porta interna do container web.
+# =============================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: atacado_postgres_prod
+    environment:
+      POSTGRES_USER: atacado
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env.production}
+      POSTGRES_DB: atacado
+    volumes:
+      - atacado_pg_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U atacado -d atacado']
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: atacado_api_prod
+    ports:
+      # Precisa escutar em todas as interfaces para o Traefik (host.docker.internal → bridge) alcançar.
+      - '3333:3333'
+    environment:
+      NODE_ENV: production
+      PORT: '3333'
+      TZ: America/Sao_Paulo
+      TRUST_PROXY: '1'
+      DATABASE_URL: postgresql://atacado:${POSTGRES_PASSWORD}@postgres:5432/atacado
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env.production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-30d}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-https://at-jeronimo.app.sanjaworks.com,https://at-jeronimo.sanjaworks.com}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@local.dev}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      REFERENCE_DIR: /app/documentos_referencia
+      EXPORT_DIR: /app/data/exports
+      ORDER_UPLOADS_DIR: /app/data/order-uploads
+      EXPORT_TTL_DAYS: ${EXPORT_TTL_DAYS:-7}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://at-jeronimo.app.sanjaworks.com}
+      ACCESS_LOCKED: ${ACCESS_LOCKED:-false}
+      ACCESS_LOCK_MESSAGE: ${ACCESS_LOCK_MESSAGE:-}
+      MAINT_BYPASS_BUYER_LOGIN: ${MAINT_BYPASS_BUYER_LOGIN:-}
+      MAINT_BYPASS_BUYER_PASSWORD: ${MAINT_BYPASS_BUYER_PASSWORD:-}
+      MAINT_BYPASS_BUYER_CLIENT_CODIGO: ${MAINT_BYPASS_BUYER_CLIENT_CODIGO:-}
+      MAINT_BYPASS_ADMIN_LOGIN: ${MAINT_BYPASS_ADMIN_LOGIN:-}
+      MAINT_BYPASS_ADMIN_PASSWORD: ${MAINT_BYPASS_ADMIN_PASSWORD:-}
+      MAINT_BYPASS_ADMIN_EMAIL: ${MAINT_BYPASS_ADMIN_EMAIL:-}
+    volumes:
+      - './documentos de referencia:/app/documentos_referencia:ro'
+      - atacado_exports_prod:/app/data/exports
+      - atacado_order_uploads_prod:/app/data/order-uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'curl', '-sf', 'http://127.0.0.1:3333/healthz']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: atacado_web_prod
+    ports:
+      - '${WEB_BIND:-127.0.0.1:18080}:80'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  atacado_pg_prod:
+  atacado_exports_prod:
+  atacado_order_uploads_prod:

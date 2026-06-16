@@ -1,0 +1,22 @@
+# PostgreSQL local — baixa latência: mantenha o DB perto do backend (mesmo host em prod).
+# Uso: docker compose -f backend/docker-compose.yml up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: atacado_postgres
+    environment:
+      POSTGRES_USER: atacado
+      POSTGRES_PASSWORD: atacado_dev
+      POSTGRES_DB: atacado
+    ports:
+      - '5432:5432'
+    volumes:
+      - atacado_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U atacado -d atacado']
+      interval: 3s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  atacado_pg_data:
