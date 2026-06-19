@@ -1112,6 +1112,18 @@ button,
   }
 }
 
+@media (orientation: landscape) {
+  .order-container {
+    height: auto;
+    min-height: var(--app-height);
+  }
+  .product-scroll {
+    height: auto;
+    min-height: 0;
+    max-height: 60vh;
+  }
+}
+
 .total-block span {
   display: block;
   font-size: 12px;
