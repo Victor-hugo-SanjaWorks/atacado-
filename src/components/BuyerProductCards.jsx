@@ -79,80 +79,69 @@ export function BuyerProductCards({ visibleProducts, cart, activeProductId, setA
             <div className="product-main">
               <div className="product-top">
                 <h2>{product.name}</h2>
-                <motion.span animate={{ rotate: isActive ? 180 : 0 }}>
-                  <ChevronDown size={18} />
-                </motion.span>
               </div>
               <p>{priceLine}</p>
               {packWeightLine ? <p>{packWeightLine}</p> : null}
-              <AnimatePresence>
-                {isActive && (
-                  <motion.div
-                    className="expand-area"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {(showKg || showPack) && (
-                      <motion.div className="mode-row" layout>
-                        {showKg ? (
-                          <button type="button" className={`mode-btn ${selected.mode === 'kg' ? 'selected' : ''}`} onClick={() => setMode(product.id, 'kg')}>
-                            <Scale size={16} />
-                            Kg
-                          </button>
-                        ) : null}
-                        {showPack ? (
-                          <button type="button" className={`mode-btn ${selected.mode === 'pack' ? 'selected' : ''}`} onClick={() => setMode(product.id, 'pack')}>
-                            <Package size={16} />
-                            {product.unitLabel}
-                          </button>
-                        ) : null}
-                      </motion.div>
-                    )}
-                    <div className="qty-row">
-                      <button type="button" className="qty-btn" onClick={() => changeQty(product.id, -1)}>
-                        <Minus size={16} />
+              <div
+                className="expand-area"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {(showKg || showPack) && (
+                  <div className="mode-row">
+                    {showKg ? (
+                      <button type="button" className={`mode-btn ${selected.mode === 'kg' ? 'selected' : ''}`} onClick={() => setMode(product.id, 'kg')}>
+                        <Scale size={16} />
+                        Kg
                       </button>
-                      <input
-                        className="qty-input"
-                        type="text"
-                        inputMode={selected.mode === 'pack' ? 'numeric' : 'decimal'}
-                        placeholder="0"
-                        aria-label={
-                          selected.mode === 'pack'
-                            ? `Quantidade de ${product.name} em ${product.unitLabel} (somente números inteiros)`
-                            : `Quantidade de ${product.name} em kg (use vírgula para decimais, ex.: 0,5)`
-                        }
-                        value={displayQty(product.id, selected.qty)}
-                        onChange={(e) => {
-                          const v = e.target.value;
-                          if (selected.mode === 'pack') {
-                            if (v === '' || /^\d*$/.test(v)) {
-                              setQtyDraft((d) => ({ ...d, [product.id]: v }));
-                            }
-                          } else if (v === '' || /^[\d.,\s]*$/.test(v)) {
-                            setQtyDraft((d) => ({ ...d, [product.id]: v }));
-                          }
-                        }}
-                        onBlur={() => commitQty(product.id)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault();
-                            commitQty(product.id);
-                            e.currentTarget.blur();
-                          }
-                        }}
-                        onClick={(e) => e.stopPropagation()}
-                      />
-                      <button type="button" className="qty-btn" onClick={() => changeQty(product.id, 1)}>
-                        <Plus size={16} />
+                    ) : null}
+                    {showPack ? (
+                      <button type="button" className={`mode-btn ${selected.mode === 'pack' ? 'selected' : ''}`} onClick={() => setMode(product.id, 'pack')}>
+                        <Package size={16} />
+                        {product.unitLabel}
                       </button>
-                    </div>
-                  </motion.div>
+                    ) : null}
+                  </div>
                 )}
-              </AnimatePresence>
+                <div className="qty-row">
+                  <button type="button" className="qty-btn" onClick={() => changeQty(product.id, -1)}>
+                    <Minus size={16} />
+                  </button>
+                  <input
+                    className="qty-input"
+                    type="text"
+                    inputMode={selected.mode === 'pack' ? 'numeric' : 'decimal'}
+                    placeholder="0"
+                    aria-label={
+                      selected.mode === 'pack'
+                        ? `Quantidade de ${product.name} em ${product.unitLabel} (somente números inteiros)`
+                        : `Quantidade de ${product.name} em kg (use vírgula para decimais, ex.: 0,5)`
+                    }
+                    value={displayQty(product.id, selected.qty)}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      if (selected.mode === 'pack') {
+                        if (v === '' || /^\d*$/.test(v)) {
+                          setQtyDraft((d) => ({ ...d, [product.id]: v }));
+                        }
+                      } else if (v === '' || /^[\d.,\s]*$/.test(v)) {
+                        setQtyDraft((d) => ({ ...d, [product.id]: v }));
+                      }
+                    }}
+                    onBlur={() => commitQty(product.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        commitQty(product.id);
+                        e.currentTarget.blur();
+                      }
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                  <button type="button" className="qty-btn" onClick={() => changeQty(product.id, 1)}>
+                    <Plus size={16} />
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.article>
         );
