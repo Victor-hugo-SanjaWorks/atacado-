@@ -1607,7 +1607,8 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
       codigos.add(codigo);
       await client.query(
         `INSERT INTO ref_clientes (codigo, data_atualizacao, razao_social, fantasia, identificacao, pedido_minimo)
-         VALUES ($1, $2, $3, $4, $5, $6)`,
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (codigo) DO NOTHING`,
         [
           codigo,
           parseDateBr(row['Data']),
@@ -1621,7 +1622,9 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
         const phone = normalizePhoneDigits(row[col.key]);
         if (!phone) continue;
         await client.query(
-          `INSERT INTO ref_cliente_telefones (cliente_codigo, telefone_digits, tipo, coluna_origem) VALUES ($1, $2, $3, $4)`,
+          `INSERT INTO ref_cliente_telefones (cliente_codigo, telefone_digits, tipo, coluna_origem)
+           VALUES ($1, $2, $3, $4)
+           ON CONFLICT DO NOTHING`,
           [codigo, phone, col.tipo, col.key]
         );
       }
@@ -1632,14 +1635,16 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
       const idEmpenho = row['ID_EMPENHO'];
       if (!clienteCodigo || !idEmpenho) continue;
       if (!codigos.has(clienteCodigo)) {
-        await client.query(`INSERT INTO ref_clientes (codigo, razao_social) VALUES ($1, $2)`, [
+        await client.query(`INSERT INTO ref_clientes (codigo, razao_social) VALUES ($1, $2) ON CONFLICT (codigo) DO NOTHING`, [
           clienteCodigo,
           row['RAZAO_NOME'] || ''
         ]);
         codigos.add(clienteCodigo);
       }
       await client.query(
-        `INSERT INTO ref_clientes_empenho (id_empenho, cliente_codigo, razao_nome) VALUES ($1, $2, $3)`,
+        `INSERT INTO ref_clientes_empenho (id_empenho, cliente_codigo, razao_nome)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (id_empenho, cliente_codigo) DO NOTHING`,
         [idEmpenho, clienteCodigo, row['RAZAO_NOME'] || '']
       );
     }
@@ -1655,7 +1660,8 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
       const nomeProduto = row['NOME_PRODUTO'] || row['PRODUTO_RESUMIDO'] || '';
       await client.query(
         `INSERT INTO ref_produtos_empenho (id_empenho, codigo_produto, descricao, nome_produto, valor, un_medida, valor_kg, valor_pacote, unidade_pacote)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         ON CONFLICT (id_empenho, codigo_produto) DO NOTHING`,
         [row['ID_EMPENHO'], row['CODIGO_PRODUTO'], descricao, nomeProduto, valor, un, vKg, vPack, unPac]
       );
     }
@@ -1664,7 +1670,7 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
       const codigo = row['CLIENTE'];
       if (!codigo) continue;
       if (!codigos.has(codigo)) {
-        await client.query(`INSERT INTO ref_clientes (codigo, razao_social) VALUES ($1, '')`, [codigo]);
+        await client.query(`INSERT INTO ref_clientes (codigo, razao_social) VALUES ($1, '') ON CONFLICT (codigo) DO NOTHING`, [codigo]);
         codigos.add(codigo);
       }
       const extra = Object.entries(row)
@@ -1673,7 +1679,8 @@ export async function importFromCsvDir(refDir = process.env.REFERENCE_DIR || DEF
         .join(' | ');
       await client.query(
         `INSERT INTO ref_dias_entrega (cliente_codigo, segunda, terca, quarta, quinta, sexta, sabado, observacao)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+         ON CONFLICT (cliente_codigo) DO NOTHING`,
         [
           codigo,
           flag(row['segunda']),

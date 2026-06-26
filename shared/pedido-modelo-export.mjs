@@ -94,6 +94,7 @@ export function mapItemPurchaseRow(item, priceKgHint = 0) {
   const subtotal = Number(item.subtotal) || 0;
   const unitPrice = Number(item.unitPrice) || 0;
   const priceKg = Number(priceKgHint) || 0;
+  const packWeightKg = Number(item.packWeightKg) || 0;
 
   if (item.mode === 'kg') {
     const pesoTotal = qty;
@@ -113,7 +114,11 @@ export function mapItemPurchaseRow(item, priceKgHint = 0) {
   const numPacotes = qty;
   let pesoTotal = numPacotes;
   let pesoPorPacote = 1;
-  if (priceKg > 0 && subtotal > 0) {
+  // Preferir usar packWeightKg armazenado no item; fallback para inferir do preço
+  if (packWeightKg > 0) {
+    pesoTotal = Math.round(numPacotes * packWeightKg * 1000) / 1000;
+    pesoPorPacote = packWeightKg;
+  } else if (priceKg > 0 && subtotal > 0) {
     pesoTotal = Math.round((subtotal / priceKg) * 1000) / 1000;
     pesoPorPacote = numPacotes > 0 ? pesoTotal / numPacotes : 0;
   }

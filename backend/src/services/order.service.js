@@ -116,7 +116,8 @@ export async function createOrder(clientId, flowMode, observation, items, delive
         qty,
         unitLabel,
         unitPrice,
-        subtotal
+        subtotal,
+        packWeightKg: empProduct.packWeightKg || null
       });
     }
 
@@ -156,10 +157,10 @@ export async function createOrder(clientId, flowMode, observation, items, delive
     const outItems = [];
     for (const r of resolved) {
       const { rows } = await client.query(
-        `INSERT INTO order_items (order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-         RETURNING product_id, product_name, mode, qty, unit_label, unit_price, subtotal`,
-        [orderRow.id, r.productId, r.productName, r.mode, r.qty, r.unitLabel, r.unitPrice, r.subtotal]
+        `INSERT INTO order_items (order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal, pack_weight_kg)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         RETURNING product_id, product_name, mode, qty, unit_label, unit_price, subtotal, pack_weight_kg`,
+        [orderRow.id, r.productId, r.productName, r.mode, r.qty, r.unitLabel, r.unitPrice, r.subtotal, r.packWeightKg]
       );
       outItems.push(rows[0]);
     }
@@ -222,7 +223,7 @@ export async function listOrdersForClient(clientId, limit = 50) {
   if (ids.length === 0) return [];
 
   const { rows: items } = await pool.query(
-    `SELECT order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal
+    `SELECT order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal, pack_weight_kg
      FROM order_items WHERE order_id = ANY($1::uuid[])`,
     [ids]
   );
@@ -262,7 +263,8 @@ function mapOrderItemRow(it) {
     qty: Number(it.qty),
     unitLabel: it.unit_label,
     unitPrice: Number(it.unit_price),
-    subtotal: Number(it.subtotal)
+    subtotal: Number(it.subtotal),
+    packWeightKg: it.pack_weight_kg != null ? Number(it.pack_weight_kg) : null
   };
 }
 
@@ -401,7 +403,7 @@ export async function listRecentOrders(options = {}) {
   if (ids.length === 0) return [];
 
   const { rows: items } = await pool.query(
-    `SELECT order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal
+    `SELECT order_id, product_id, product_name, mode, qty, unit_label, unit_price, subtotal, pack_weight_kg
      FROM order_items WHERE order_id = ANY($1::uuid[])`,
     [ids]
   );
@@ -464,7 +466,7 @@ export async function getOrderById(orderId) {
   if (!o) return null;
 
   const { rows: items } = await pool.query(
-    `SELECT product_id, product_name, mode, qty, unit_label, unit_price, subtotal
+    `SELECT product_id, product_name, mode, qty, unit_label, unit_price, subtotal, pack_weight_kg
      FROM order_items WHERE order_id = $1`,
     [orderId]
   );

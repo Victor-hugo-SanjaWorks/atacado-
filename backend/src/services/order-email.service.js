@@ -6,6 +6,7 @@ import { formatDateTimeBr } from '../utils/datetime.util.js';
 import { formatDeliveryDateLabel, normalizeDateKey } from '../utils/delivery-date.util.js';
 import { formatOrderQty } from '../utils/qty.util.js';
 import { logInfo, logWarn } from '../utils/logger.util.js';
+import { buildPedidoExportBuffer } from './pedido-export.builder.js';
 
 function hasSmtpConfig() {
   return Boolean(
@@ -82,11 +83,33 @@ export async function sendOrderNotification(order, client) {
     const transporter = buildTransporter();
     const { subject, text } = buildOrderEmail(order, client);
     const from = process.env.ORDER_NOTIFY_FROM || process.env.SMTP_USER;
+
+    // Gerar Excel com os dados do pedido
+    let attachments = [];
+    try {
+      const { buffer, ext } = await buildPedidoExportBuffer(
+        { order, client, hideContract: false },
+        'xlsx'
+      );
+      const fileName = `pedido_${String(order.id || 'pedido').replace(/[^\w-]/g, '_')}.${ext}`;
+      attachments = [
+        {
+          filename: fileName,
+          content: buffer,
+          contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        }
+      ];
+    } catch (attachError) {
+      logWarn('Falha ao gerar Excel para anexo no email', attachError);
+      // Continua enviando email sem anexo se houver erro ao gerar Excel
+    }
+
     await transporter.sendMail({
       from,
       to: process.env.ORDER_NOTIFY_TO,
       subject,
-      text
+      text,
+      attachments
     });
     return { sent: true };
   } catch (e) {

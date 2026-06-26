@@ -28,6 +28,7 @@ export default defineConfig({
     }
   },
   server: {
+    allowedHosts: ['.ngrok-free.dev', '.ngrok.io'],
     proxy: {
       // API no backend local — evita CORS extra e mantém cookies no mesmo host:porta do Vite.
       '/api': { target: 'http://127.0.0.1:3333', changeOrigin: true }

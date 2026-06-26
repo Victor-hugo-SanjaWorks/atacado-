@@ -1,0 +1,5 @@
+# Ignore local environment variables
+backend/.env
+
+# Ignore large binary files
+ngrok.exe
